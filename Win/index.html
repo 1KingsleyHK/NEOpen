@@ -3,45 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NEOpen 下載</title>
-  <link rel="manifest" href="./manifest.json" />
+  <title>test</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; text-align: center; }
-    a.btn, button { display: block; width: 100%; margin: 10px 0; padding: 12px; font-size: 16px; border-radius: 8px; border: none; background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; box-sizing: border-box; }
-    .alt { background: #e2e8f0; color: #0f172a; }
-    #tip { font-size: 13px; color: #475569; }
+    body {
+      margin: 20px;
+      font-family: "Segoe UI", sans-serif;
+    }
+    input[type="text"] {
+      display: block;
+      width: 300px;
+      height: 28px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      display: block;
+      width: 100px;
+      height: 32px;
+    }
   </style>
 </head>
 <body>
-  <h1>NEOpen 下載</h1>
-  <button id="addBtn" class="alt">加入主畫面</button>
-  <p id="tip">想唔想將呢頁加入主畫面？</p>
-
-  <a class="btn" href="https://raw.githubusercontent.com/1KingsleyHK/NEOpen/main/Win/install.exe" download>下載 install.exe</a>
-  <a class="btn alt" href="https://raw.githubusercontent.com/1KingsleyHK/NEOpen/main/Win/test.exe" download>下載 test.exe</a>
-
-  <script>
-    let promptEvt = null;
-    const tip = document.getElementById("tip");
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      promptEvt = e;
-    });
-
-    document.getElementById("addBtn").addEventListener("click", async () => {
-      if (promptEvt) {
-        promptEvt.prompt();
-        await promptEvt.userChoice;
-        promptEvt = null;
-      } else {
-        tip.textContent = "iPhone：撳「分享」→「加入主畫面」；Android / 電腦：撳選單（⋮）→「加入主畫面 / 安裝」。";
-      }
-    });
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-  </script>
+  <input type="text" />
+  <button type="button"></button>
 </body>
 </html>
